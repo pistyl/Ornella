@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Bambini di Ornella - Educhiamo al futuro</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fefdf8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #f0eee4;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 400;
+            color: #3a5f56;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-weight: 600;
+            color: #e07d4e;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            background: #f3f1ea;
+            padding: 5px 10px;
+            border-radius: 40px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #5c6b64;
+        }
+
+        .lang-btn.active {
+            background: #e07d4e;
+            color: white;
+        }
+
+        nav {
+            background-color: white;
+            border-top: 1px solid #f0eee4;
+            padding: 0 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3a5f56;
+            font-weight: 500;
+            padding: 16px 0;
+            display: inline-block;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: #e07d4e;
+            color: #e07d4e;
+        }
+
+        /* --- MAIN CONTENT SECTIONS --- */
+        .page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fade { from { opacity: 0.3; } to { opacity: 1; } }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(95deg, #faf9f2 0%, #f4f0e5 100%);
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: #2d4a42;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text .highlight {
+            font-weight: 600;
+            color: #e07d4e;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #5c6b64;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #e07d4e;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(224, 125, 78, 0.15);
+        }
+
+        .btn:hover {
+            background-color: #c96a3d;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 0 0 280px;
+            height: 280px;
+            border-radius: 50% 50% 40% 40%;
+            background-image: url('https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg?auto=compress&cs=tinysrgb&w=600');
+            background-size: cover;
+            background-position: center 30%;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        /* --- IMAGES RÉELLES --- */
+        .real-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        .portrait-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            float: left;
+            shape-outside: circle();
+        }
+
+        /* --- CARTES & GRILLES --- */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: #2d4a42;
+            margin: 60px 0 30px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #e07d4e;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid #f0ede3;
+            transition: 0.2s;
+        }
+        .card:hover { box-shadow: 0 20px 35px rgba(0,0,0,0.05); }
+
+        .card i {
+            font-size: 2.4rem;
+            color: #e07d4e;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #3a5f56;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            border: 1px solid #efe8d7;
+            overflow: hidden;
+        }
+
+        .testimonial-card h4 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #e07d4e;
+            margin-bottom: 5px;
+        }
+        .testimonial-card .role {
+            color: #7f8c84;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* --- GALERIE --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid #f0e9db;
+            transition: 0.2s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.05);
+        }
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .gallery-caption {
+            padding: 20px 20px 25px;
+        }
+        .gallery-caption h4 {
+            font-size: 1.4rem;
+            color: #e07d4e;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .gallery-caption p {
+            color: #4a5b53;
+        }
+
+        /* --- BLOG POSTS --- */
+        .blog-list article {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            margin-bottom: 25px;
+            border-left: 8px solid #e07d4e;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .blog-list h3 a {
+            color: #2d4a42;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 400;
+        }
+        .blog-list h3 a:hover { color: #e07d4e; }
+
+        .blog-meta {
+            color: #8f9b94;
+            margin: 8px 0 15px;
+        }
+
+        /* --- CONTACT PAGE --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            border: 1px solid #f0e9db;
+            margin: 40px 0;
+        }
+        .contact-info p { margin: 16px 0; }
+        .contact-info i { color: #e07d4e; width: 30px; }
+
+        .map-placeholder {
+            background: #d9d0b5;
+            height: 250px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f5b52;
+            background-image: url('https://images.pexels.com/photos/3730766/pexels-photo-3730766.jpeg?auto=compress&cs=tinysrgb&w=600');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* --- PAGE HOMMAGE --- */
+        .tribute-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            background: #f6f2e9;
+            border-radius: 60px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+        .tribute-portrait {
+            flex: 0 0 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #e07d4e;
+            overflow: hidden;
+        }
+        .tribute-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .tribute-text {
+            flex: 1;
+        }
+        .tribute-text h3 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: #2d4a42;
+            margin-bottom: 10px;
+        }
+        .tribute-text .sub {
+            font-size: 1.3rem;
+            color: #e07d4e;
+            margin-bottom: 20px;
+        }
+        .memory-quote {
+            background: white;
+            border-radius: 40px;
+            padding: 30px;
+            border-left: 10px solid #e07d4e;
+            font-style: italic;
+            margin-top: 30px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #2d4a42;
+            color: #e5dfd1;
+            padding: 48px 0 24px;
+            margin-top: 80px;
+            border-radius: 48px 48px 0 0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #c9cdbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: #e5dfd1;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #486b60;
+            color: #b1b8a5;
+        }
+
+        .badge-5x1000 {
+            background: #e07d4e15;
+            border-radius: 60px;
+            padding: 25px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e07d4e30;
+            margin: 40px 0;
+        }
+        .cf-code {
+            background: #2d4a42;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: monospace;
+            font-size: 1.3rem;
+        }
+
+        @media (max-width: 700px) {
+            .nav-links { flex-wrap: wrap; gap: 16px; }
+            .hero-text h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>I <span>Bambini di Ornella</span></h1>
+            </div>
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="fr">FR</button>
+                <button class="lang-btn" data-lang="it">IT</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#" data-page="accueil" class="nav-link active">Accueil</a></li>
+                <li><a href="#" data-page="mission" class="nav-link">Mission</a></li>
+                <li><a href="#" data-page="actions" class="nav-link">Nos actions</a></li>
+                <li><a href="#" data-page="volontariat" class="nav-link">Volontariat</a></li>
+                <li><a href="#" data-page="hommage" class="nav-link">Hommage à Severino</a></li>
+                <li><a href="#" data-page="galerie" class="nav-link">Galerie</a></li>
+                <li><a href="#" data-page="blog" class="nav-link">Blog</a></li>
+                <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- PAGE ACCUEIL -->
+        <section id="accueil" class="page active-page">
+            <div class="hero">
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <h2 data-lang-fr="Educhiamo <span class='highlight'>al Futuro</span>" data-lang-it="Educhiamo <span class='highlight'>al Futuro</span>" data-lang-en="Educating <span class='highlight'>for the Future</span>">
+                            Educhiamo <span class='highlight'>al Futuro</span>
+                        </h2>
+                        <p data-lang-fr="Un pont entre l'Italie et le Sénégal. Un projet de vie pour les enfants et les adolescents." data-lang-it="Un ponte tra Italia e Senegal. Un progetto di vita per bambini e adolescenti." data-lang-en="A bridge between Italy and Senegal. A life project for children and teenagers.">
+                            Un pont entre l'Italie et le Sénégal. Un projet de vie pour les enfants et les adolescents.
+                        </p>
+                        <a href="#" class="btn" data-lang-fr="Découvrir" data-lang-it="Scopri" data-lang-en="Discover">Découvrir</a>
+                    </div>
+                    <div class="hero-image"></div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="badge-5x1000"> 
+                    <span style="font-size:1.5rem; font-weight:300;" data-lang-fr="Ton 5x1000 pour I Bambini di Ornella" data-lang-it="Il tuo 5×1000 per I Bambini di Ornella" data-lang-en="Your 5x1000 for I Bambini di Ornella">Ton 5x1000 pour I Bambini di Ornella</span>
+                    <span class="cf-code">95081870131</span>
+                </div>
+
+                <h2 class="section-title" data-lang-fr="Nos collaborateurs" data-lang-it="I nostri collaboratori" data-lang-en="Our partners">Nos collaborateurs</h2>
+                <div class="card-grid">
+                    <div class="card"><i class="fas fa-church"></i><h3>8×1000 – Chiesa Valdese</h3></div>
+                    <div class="card"><i class="fas fa-hands-helping"></i><h3>Formazione Solidale – Onlus</h3></div>
+                    <div class="card"><i class="fas fa-flask"></i><h3>AdunaLab</h3></div>
+                </div>
+
+                <h2 class="section-title" data-lang-fr="Nos objectifs" data-lang-it="I nostri obiettivi" data-lang-en="Our goals">Nos objectifs</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <img class="real-image" src="https://images.pexels.com/photos/8613079/pexels-photo-8613079.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Enfants en classe" loading="lazy">
+                        <i class="fas fa-child"></i>
+                        <h3 data-lang-fr="Éducation des enfants" data-lang-it="Educazione dei bambini" data-lang-en="Children's education">Éducation des enfants</h3>
+                        <p data-lang-fr="À Kelle, au Sénégal, nous accueillons les enfants pour leur apprendre à lire et écrire." data-lang-it="A Kelle, in Senegal, accogliamo i bambini per insegnare loro a leggere e scrivere." data-lang-en="In Kelle, Senegal, we welcome children to teach them to read and write.">À Kelle, au Sénégal, nous accueillons les enfants pour leur apprendre à lire et écrire.</p>
+                    </div>
+                    <div class="card">
+                        <img class="real-image" src="https://images.pexels.com/photos/8912525/pexels-photo-8912525.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Femme cousant" loading="lazy">
+                        <i class="fas fa-female"></i>
+                        <h3 data-lang-fr="Autonomisation des femmes" data-lang-it="Empowerment delle donne" data-lang-en="Women's empowerment">Autonomisation des femmes</h3>
+                        <p data-lang-fr="Apprentissage de la couture pour une indépendance économique." data-lang-it="Apprendimento del cucito per l'indipendenza economica." data-lang-en="Sewing training for economic independence.">Apprentissage de la couture pour une indépendance économique.</p>
+                    </div>
+                </div>
+
+                <h2 class="section-title" data-lang-fr="Témoignages de volontaires" data-lang-it="Esperienze di volontari" data-lang-en="Volunteer experiences">Témoignages de volontaires</h2>
+                <div class="card-grid">
+                    <div class="testimonial-card">
+                        <img class="testimonial-img" src="https://images.pexels.com/photos/697509/pexels-photo-697509.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Paola Usai">
+                        <h4>Paola Usai</h4>
+                        <div class="role" data-lang-fr="Journaliste" data-lang-it="Giornalista" data-lang-en="Journalist">Journaliste</div>
+                        <p data-lang-fr="« Nous avons vu et touché du doigt la passion de ceux qui travaillent ici chaque jour. Un défi qu'ils sont en train de gagner. »" data-lang-it="«Noi volontari Federico, Tiziana, Andrea, Paula, abbiamo visto e toccato con mano la passione di chi lavora qui tutti i giorni. Una sfida che stanno vincendo.»" data-lang-en="« We volunteers have seen and felt the passion of those who work here every day. A challenge they are winning. »">« Nous avons vu et touché du doigt la passion de ceux qui travaillent ici chaque jour. Un défi qu'ils sont en train de gagner. »</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img class="testimonial-img" src="https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Andrea Capuzzi">
+                        <h4>Andrea Capuzzi</h4>
+                        <div class="role" data-lang-fr="Manager" data-lang-it="Manager" data-lang-en="Manager">Manager</div>
+                        <p data-lang-fr="« L'Afrique veut dire une infinité de choses, mais nous autres Occidentaux avons tendance à la réduire à la pauvreté, aux guerres... »" data-lang-it="«Africa vuol dire un’infinità di cose ma noi Occidentali con la stessa superbia… abbiamo la tendenza ad indicare sotto la voce Africa solo povertà, instabilità, guerre…»" data-lang-en="« Africa means an infinite number of things, but we Westerners tend to reduce it to poverty, wars... »">« L'Afrique veut dire une infinité de choses, mais nous autres Occidentaux avons tendance à la réduire à la pauvreté, aux guerres... »</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img class="testimonial-img" src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Federico Nellen">
+                        <h4>Federico Nellen</h4>
+                        <div class="role" data-lang-fr="Étudiant" data-lang-it="Studente" data-lang-en="Student">Étudiant</div>
+                        <p data-lang-fr="« Grâce au projet, j'ai rencontré des personnes très chères qui m'ont montré une réalité différente. »" data-lang-it="«Tramite il progetto ho incontrato persone carissime che mi hanno mostrato una realtà diversa da quella che si vive in Europa.»" data-lang-en="« Through the project I met very dear people who showed me a different reality from the one in Europe. »">« Grâce au projet, j'ai rencontré des personnes très chères qui m'ont montré une réalité différente. »</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE MISSION -->
+        <section id="mission" class="page">
+            <div class="container">
+                <h2 class="section-title" data-lang-fr="Notre mission" data-lang-it="La nostra missione" data-lang-en="Our mission">Notre mission</h2>
+                <div style="background: #f9f6ef; border-radius: 40px; padding: 40px;">
+                    <img src="https://images.pexels.com/photos/7129663/pexels-photo-7129663.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mission" style="width:100%; max-height:300px; object-fit:cover; border-radius:30px; margin-bottom:30px;">
+                    <p style="font-size:1.3rem; margin-bottom:30px;" data-lang-fr="Depuis 20 ans, nous construisons un pont entre l'Italie et le Sénégal pour offrir un avenir aux enfants et aux femmes de Kelle. Notre action repose sur l'éducation, la transmission et l'autonomie." data-lang-it="Da 20 anni costruiamo un ponte tra Italia e Senegal per offrire un futuro ai bambini e alle donne di Kelle. La nostra azione si basa su educazione, trasmissione e autonomia." data-lang-en="For 20 years, we have been building a bridge between Italy and Senegal to offer a future to the children and women of Kelle. Our work is based on education, sharing, and empowerment.">
+                        Depuis 20 ans, nous construisons un pont entre l'Italie et le Sénégal pour offrir un avenir aux enfants et aux femmes de Kelle. Notre action repose sur l'éducation, la transmission et l'autonomie.
+                    </p>
+                    <p data-lang-fr="Nous croyons que chaque enfant a le droit d'apprendre et chaque femme celui de choisir son métier. Grâce aux bénévoles et aux dons, nous accueillons chaque jour une trentaine d'enfants dans notre grande maison au bord de l'océan." data-lang-it="Crediamo che ogni bambino abbia il diritto di imparare e ogni donna quello di scegliere il proprio lavoro. Grazie ai volontari e alle donazioni, accogliamo ogni giorno una trentina di bambini nella nostra grande casa sull'oceano." data-lang-en="We believe that every child has the right to learn and every woman the right to choose her profession. Thanks to volunteers and donations, we welcome around thirty children every day in our big house by the ocean.">
+                        Nous croyons que chaque enfant a le droit d'apprendre et chaque femme celui de choisir son métier. Grâce aux bénévoles et aux dons, nous accueillons chaque jour une trentaine d'enfants dans notre grande maison au bord de l'océan.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE ACTIONS -->
+        <section id="actions" class="page">
+            <div class="container">
+                <h2 class="section-title" data-lang-fr="Nos actions sur le terrain" data-lang-it="Le nostre azioni sul campo" data-lang-en="Our actions in the field">Nos actions sur le terrain</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <img class="real-image" src="https://images.pexels.com/photos/5428028/pexels-photo-5428028.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Alphabétisation">
+                        <i class="fas fa-book-open"></i>
+                        <h3 data-lang-fr="Alphabétisation" data-lang-it="Alfabetizzazione" data-lang-en="Literacy">Alphabétisation</h3>
+                        <p data-lang-fr="Cours quotidiens de lecture, écriture et calcul pour les enfants non scolarisés." data-lang-it="Lezioni quotidiane di lettura, scrittura e matematica per bambini non scolarizzati." data-lang-en="Daily lessons in reading, writing and arithmetic for out-of-school children.">Cours quotidiens de lecture, écriture et calcul pour les enfants non scolarisés.</p>
+                    </div>
+                    <div class="card">
+                        <img class="real-image" src="https://images.pexels.com/photos/8912525/pexels-photo-8912525.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Atelier couture">
+                        <i class="fas fa-tshirt"></i>
+                        <h3 data-lang-fr="Atelier couture" data-lang-it="Laboratorio di cucito" data-lang-en="Sewing workshop">Atelier couture</h3>
+                        <p data-lang-fr="Formation professionnelle pour les jeunes femmes, création de vêtements de qualité." data-lang-it="Formazione professionale per giovani donne, creazione di abiti di qualità." data-lang-en="Vocational training for young women, creating quality clothing.">Formation professionnelle pour les jeunes femmes, création de vêtements de qualité.</p>
+                    </div>
+                    <div class="card">
+                        <img class="real-image" src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Soutien communautaire">
+                        <i class="fas fa-umbrella-beach"></i>
+                        <h3 data-lang-fr="Soutien communautaire" data-lang-it="Supporto comunitario" data-lang-en="Community support">Soutien communautaire</h3>
+                        <p data-lang-fr="Aide alimentaire, suivi sanitaire et activités récréatives." data-lang-it="Aiuto alimentare, monitoraggio sanitario e attività ricreative." data-lang-en="Food aid, health monitoring and recreational activities.">Aide alimentaire, suivi sanitaire et activités récréatives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE VOLONTARIAT -->
+        <section id="volontariat" class="page">
+            <div class="container">
+                <h2 class="section-title" data-lang-fr="Devenir volontaire" data-lang-it="Diventa volontario" data-lang-en="Become a volunteer">Devenir volontaire</h2>
+                <div style="background: #fff6ea; border-radius: 40px; padding: 40px;">
+                    <img src="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Volontaires" style="width:100%; max-height:250px; object-fit:cover; border-radius:30px; margin-bottom:30px;">
+                    <p data-lang-fr="Chaque année, nous accueillons des volontaires de tous horizons. Vous pouvez nous rejoindre pour une période courte ou longue. Vos compétences sont un enrichissement pour le centre et pour tous." data-lang-it="Ogni anno accogliamo volontari da ogni dove. Puoi unirti a noi per un periodo breve o lungo. Le tue competenze sono un arricchimento per il centro e per tutti." data-lang-en="Every year we welcome volunteers from all walks of life. You can join us for a short or long period. Your skills are an enrichment for the center and for everyone.">
+                        Chaque année, nous accueillons des volontaires de tous horizons. Vous pouvez nous rejoindre pour une période courte ou longue. Vos compétences sont un enrichissement pour le centre et pour tous.
+                    </p>
+                    <p style="margin: 30px 0;"><i class="fas fa-heart" style="color:#e07d4e;"></i> <span data-lang-fr="Envoyez-nous un message via la page contact." data-lang-it="Scrivici tramite la pagina contatti." data-lang-en="Send us a message via the contact page.">Envoyez-nous un message via la page contact.</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE HOMMAGE À SEVERINO -->
+        <section id="hommage" class="page">
+            <div class="container">
+                <h2 class="section-title" data-lang-fr="Hommage à Severino" data-lang-it="Omaggio a Severino" data-lang-en="Tribute to Severino">Hommage à Severino</h2>
+                
+                <div class="tribute-header">
+                    <div class="tribute-portrait">
+                        <img src="https://images.pexels.com/photos/7242904/pexels-photo-7242904.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Severino, fondateur">
+                    </div>
+                    <div class="tribute-text">
+                        <h3 data-lang-fr="Severino, fondateur" data-lang-it="Severino, fondatore" data-lang-en="Severino, founder">Severino, fondateur</h3>
+                        <div class="sub" data-lang-fr="L'homme qui a semé l'espoir" data-lang-it="L'uomo che ha seminato speranza" data-lang-en="The man who sowed hope">L'homme qui a semé l'espoir</div>
+                        <p data-lang-fr="Severino a créé I Bambini di Ornella il y a plus de vingt ans, avec la vision simple et puissante que chaque enfant mérite un avenir. Son engagement, sa générosité et son amour pour le Sénégal ont construit ce pont entre nos deux pays. Il nous a quittés mais son rêve continue à travers chaque enfant qui apprend à lire, chaque femme qui coud son indépendance." data-lang-it="Severino ha fondato I Bambini di Ornella più di vent'anni fa, con la visione semplice e potente che ogni bambino merita un futuro. Il suo impegno, la sua generosità e il suo amore per il Senegal hanno costruito questo ponte tra i nostri due paesi. Ci ha lasciati ma il suo sogno continua attraverso ogni bambino che impara a leggere, ogni donna che cuce la sua indipendenza." data-lang-en="Severino founded I Bambini di Ornella over twenty years ago, with the simple and powerful vision that every child deserves a future. His commitment, generosity and love for Senegal built this bridge between our two countries. He left us but his dream continues through every child learning to read, every woman sewing her independence.">
+                            Severino a créé I Bambini di Ornella il y a plus de vingt ans, avec la vision simple et puissante que chaque enfant mérite un avenir. Son engagement, sa générosité et son amour pour le Sénégal ont construit ce pont entre nos deux pays. Il nous a quittés mais son rêve continue à travers chaque enfant qui apprend à lire, chaque femme qui coud son indépendance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="memory-quote">
+                    <p style="font-size:1.4rem;" data-lang-fr="« Tout ce que nous sommes est sa lumière qui continue de briller. »" data-lang-it="« Tutto ciò che siamo è la sua luce che continua a brillare. »" data-lang-en="« All that we are is his light that keeps shining. »">
+                        « Tout ce que nous sommes est sa lumière qui continue de briller. »
+                    </p>
+                    <p style="margin-top:20px;">— <strong data-lang-fr="Les volontaires" data-lang-it="I volontari" data-lang-en="The volunteers">Les volontaires</strong></p>
+                </div>
+
+                <div style="margin: 50px 0 30px;">
+                    <h3 class="section-title" style="font-size:1.8rem;" data-lang-fr="Souvenirs" data-lang-it="Ricordi" data-lang-en="Memories">Souvenirs</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <img src="https://images.pexels.com/photos/8613079/pexels-photo-8613079.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Marieme" style="width:100%; height:150px; object-fit:cover; border-radius:20px; margin-bottom:15px;">
+                            <i class="fas fa-heart" style="color:#e07d4e;"></i>
+                            <p data-lang-fr="« Il disait toujours : 'Un enfant instruit est un monde sauvé.' Sa bonté était infinie. »" data-lang-it="« Diceva sempre: 'Un bambino istruito è un mondo salvato.' La sua bontà era infinita. »" data-lang-en="« He always said: 'An educated child is a saved world.' His kindness was infinite. »">
+                                « Il disait toujours : 'Un enfant instruit est un monde sauvé.' Sa bonté était infinie. »
+                            </p>
+                            <p style="margin-top:15px;">— <em>Marieme, éducatrice à Kelle</em></p>
+                        </div>
+                        <div class="card">
+                            <img src="https://images.pexels.com/photos/7242904/pexels-photo-7242904.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Silvio" style="width:100%; height:150px; object-fit:cover; border-radius:20px; margin-bottom:15px;">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <p data-lang-fr="« Je me souviens de Severino apportant des fournitures scolaires sous une chaleur accablante. Rien ne l'arrêtait. »" data-lang-it="« Ricordo Severino che portava materiale scolastico sotto un caldo torrido. Niente lo fermava. »" data-lang-en="« I remember Severino bringing school supplies under scorching heat. Nothing stopped him. »">
+                                « Je me souviens de Severino apportant des fournitures scolaires sous une chaleur accablante. Rien ne l'arrêtait. »
+                            </p>
+                            <p style="margin-top:15px;">— <em>Silvio, ami et collaborateur</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE GALERIE -->
+        <section id="galerie" class="page">
+            <div class="container">
+                <h2 class="section-title" data-lang-fr="Galerie photo" data-lang-it="Galleria fotografica" data-lang-en="Photo gallery">Galerie photo</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://images.pexels.com/photos/8613079/pexels-photo-8613079.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Enfants en classe" loading="lazy">
+                        <div class="gallery-caption">
+                            <h4 data-lang-fr="Enfants en classe" data-lang-it="Bambini in classe" data-lang-en="Children in class">Enfants en classe</h4>
+                            <p data-lang-fr="Les enfants apprennent à lire et écrire dans notre centre à Kelle." data-lang-it="I bambini imparano a leggere e scrivere nel nostro centro a Kelle." data-lang-en="Children learning to read and write in our center in Kelle.">Les enfants apprennent à lire et écrire dans notre centre à Kelle.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://images.pexels.com/photos/8912525/pexels-photo-8912525.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Atelier couture" loading="lazy">
+                        <div class="gallery-caption">
+                            <h4 data-lang-fr="Atelier couture" data-lang-it="Laboratorio di cucito" data-lang-en="Sewing workshop">Atelier couture</h4>
+                            <p data-lang-fr="Les femmes confectionnent des vêtements traditionnels et modernes." data-lang-it="Le donne confezionano abiti tradizionali e moderni." data-lang-en="Women making traditional and modern clothes.">Les femmes confectionnent des vêtements traditionnels et modernes.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jour de fête" loading="lazy">
+                        <div class="gallery-caption">
+                            <h4 data-lang-fr="Jour de fête" data-lang-it="Giorno di festa" data-lang-en="Celebration day">Jour de fête</h4>
+                            <p data-lang-fr="Les enfants et les volontaires célèbrent ensemble une tradition locale." data-lang-it="Bambini e volontari festeggiano insieme una tradizione locale." data-lang-en="Children and volunteers celebrating a local tradition together.">Les enfants et les volontaires célèbrent ensemble une tradition locale.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Construction" loading="lazy">
+                        <div class="gallery-caption">
+                            <h4 data-lang-fr="Construction" data-lang-it="Costruzione" data-lang-en="Construction">Construction</h4>
+                            <p data-lang-fr="Agrandissement de notre centre grâce à l'aide des volontaires." data-lang-it="Ampliamento del nostro centro grazie all'aiuto dei volontari." data-lang-en="Expanding our center with the help of volunteers.">Agrandissement de notre centre grâce à l'aide des volontaires.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://images.pexels.com/photos/5428028/pexels-photo-5428028.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jeux éducatifs" loading="lazy">
+                        <div class="gallery-caption">
+                            <h4 data-lang-fr="Jeux éducatifs" data-lang-it="Giochi educativi" data-lang-en="Educational games">Jeux éducatifs</h4>
+                            <p data-lang-fr="Apprendre en s'amusant : activités ludiques et pédagogiques." data-lang-it="Imparare divertendosi: attività ludiche e didattiche." data-lang-en="Learning through fun: playful and educational activities.">Apprendre en s'amusant : activités ludiques et pédagogiques.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://images.pexels.com/photos/7129663/pexels-photo-7129663.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Famille d'accueil" loading="lazy">
+                        <div class="gallery-caption">
+                            <h4 data-lang-fr="Famille d'accueil" data-lang-it="Famiglia ospitante" data-lang-en="Host family">Famille d'accueil</h4>
+                            <p data-lang-fr="Une volontaire partage un moment avec une famille du village." data-lang-it="Una volontaria condivide un momento con una famiglia del villaggio." data-lang-en="A volunteer sharing a moment with a local family.">Une volontaire partage un moment avec une famille du village.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE BLOG -->
+        <section id="blog" class="page">
+            <div class="container">
+                <h2 class="section-title" data-lang-fr="Dernières nouvelles" data-lang-it="Ultime notizie" data-lang-en="Latest news">Dernières nouvelles</h2>
+                <div class="blog-list">
+                    <article>
+                        <img src="https://images.pexels.com/photos/8613079/pexels-photo-8613079.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Blog" style="width:100%; max-height:200px; object-fit:cover; border-radius:20px; margin-bottom:20px;">
+                        <h3><a href="#" data-lang-fr="L'importance de boucler la boucle" data-lang-it="L'importanza di chiudere il cerchio" data-lang-en="The importance of closing the circle">L'importance de boucler la boucle</a></h3>
+                        <div class="blog-meta">2021</div>
+                        <p data-lang-fr="Mi trovavo in Senegal nel 2021 con il nostro compianto Presidente Gianni Frigerio. Eravamo partiti in solitaria da Como con tanti progetti e idee..." data-lang-it="Mi trovavo in Senegal nel 2021 con il nostro compianto Presidente Gianni Frigerio. Eravamo partiti in solitaria da Como con tanti progetti e idee per la testa e con un biglietto di sola andata per..." data-lang-en="I was in Senegal in 2021 with our late President Gianni Frigerio. We had set off alone from Como with many projects and ideas...">Mi trovavo in Senegal nel 2021 con il nostro compianto Presidente Gianni Frigerio. Eravamo partiti in solitaria da Como con tanti progetti e idee...</p>
+                    </article>
+                    <article>
+                        <img src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Blog" style="width:100%; max-height:200px; object-fit:cover; border-radius:20px; margin-bottom:20px;">
+                        <h3><a href="#" data-lang-fr="Isola che c'è 2024" data-lang-it="Isola che c'è 2024" data-lang-en="Isola che c'è 2024">Isola che c'è 2024</a></h3>
+                        <div class="blog-meta">2024</div>
+                        <p data-lang-fr="Anche quest'anno parteciperemo alla fiera annuale L'isola che c'è. Saremo presenti con il nostro stand ricco di prodotti tipici senegalesi..." data-lang-it="Anche quest'anno parteciperemo alla fiera annuale L'isola che c'è. Saremo presenti con il nostro stand ricco di prodotti tipici senegalesi, potete conoscere i nostri progetti attuali e scoprire come fare volontariato con noi." data-lang-en="This year too we will participate in the annual fair L'isola che c'è. We will be present with our stand full of typical Senegalese products...">Anche quest'anno parteciperemo alla fiera annuale L'isola che c'è. Saremo presenti con il nostro stand ricco di prodotti tipici senegalesi...</p>
+                    </article>
+                    <article>
+                        <img src="https://images.pexels.com/photos/7242904/pexels-photo-7242904.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Blog" style="width:100%; max-height:200px; object-fit:cover; border-radius:20px; margin-bottom:20px;">
+                        <h3><a href="#" data-lang-fr="Saluto ai Bambini di Ornella" data-lang-it="Saluto ai Bambini di Ornella" data-lang-en="Greetings to I Bambini di Ornella">Saluto ai Bambini di Ornella</a></h3>
+                        <div class="blog-meta">2023</div>
+                        <p data-lang-fr="Il mondo dell’Associazionismo solidale è una perla che consente ai soggetti umani che lo vivono di sentirsi parte della luce..." data-lang-it="Il mondo dell’Associazionismo solidale è una perla che consente ai soggetti umani che lo vivono di sentirsi parte della luce che illumina tutti coloro che non pensano di essere soli a questo mondo. Qualcuno ha..." data-lang-en="The world of solidarity associations is a pearl that allows the human beings who experience it to feel part of the light...">Il mondo dell’Associazionismo solidale è una perla che consente ai soggetti umani che lo vivono di sentirsi parte della luce...</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE CONTACT -->
+        <section id="contact" class="page">
+            <div class="container">
+                <h2 class="section-title" data-lang-fr="Contactez-nous" data-lang-it="Contattaci" data-lang-en="Contact us">Contactez-nous</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Via Parini 10, Como CO, Lombardia 22100, Italia</p>
+                        <p><i class="fas fa-phone"></i> Silvio Peverelli: +39 335 261 056</p>
+                        <p><i class="fas fa-envelope"></i> info@ibambinidiornella.org</p>
+                        <p><i class="fas fa-globe"></i> www.ibambinidiornella.org</p>
+                        <p><i class="fab fa-facebook"></i> /ibambinidiornella</p>
+                        <p style="margin-top:30px;"><strong data-lang-fr="Ou venez nous rencontrer !" data-lang-it="Oppure vieni a trovarci!" data-lang-en="Or come meet us!">Ou venez nous rencontrer !</strong></p>
+                    </div>
+                    <div class="map-placeholder">
+                        <span style="background:rgba(255,255,255,0.7); padding:8px 20px; border-radius:40px; color:#2d4a42; font-weight:600;" data-lang-fr="Carte interactive" data-lang-it="Mappa interattiva" data-lang-en="Interactive map">Carte interactive</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h4>I Bambini di Ornella</h4>
+                <p data-lang-fr="Éduquer pour un avenir meilleur" data-lang-it="Educare per un futuro migliore" data-lang-en="Educating for a better future">Éduquer pour un avenir meilleur</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-lang-fr="Liens utiles" data-lang-it="Link utili" data-lang-en="Useful links">Liens utiles</h4>
+                <a href="#" data-lang-fr="Presse" data-lang-it="Stampa" data-lang-en="Press">Presse</a>
+                <a href="#" data-lang-fr="Transparence" data-lang-it="Trasparenza" data-lang-en="Transparency">Transparence</a>
+            </div>
+            <div class="footer-col">
+                <h4 data-lang-fr="Suivez-nous" data-lang-it="Seguici" data-lang-en="Follow us">Suivez-nous</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container copyright">
+            &copy; 2025 I Bambini di Ornella — <span data-lang-fr="Tous droits réservés" data-lang-it="Tutti i diritti riservati" data-lang-en="All rights reserved">Tous droits réservés</span>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            function showPage(pageId) {
+                pages.forEach(p => p.classList.remove('active-page'));
+                const activePage = document.getElementById(pageId);
+                if(activePage) activePage.classList.add('active-page');
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.dataset.page === pageId) link.classList.add('active');
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.dataset.page;
+                    showPage(pageId);
+                    window.location.hash = pageId;
+                });
+            });
+
+            if(window.location.hash) {
+                const hash = window.location.hash.substring(1);
+                if(hash) showPage(hash);
+            }
+
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const elementsToTranslate = document.querySelectorAll('[data-lang-fr]');
+
+            function setLanguage(lang) {
+                langButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
+                });
+
+                elementsToTranslate.forEach(el => {
+                    const keyFr = el.getAttribute('data-lang-fr');
+                    const keyIt = el.getAttribute('data-lang-it');
+                    const keyEn = el.getAttribute('data-lang-en');
+                    if (lang === 'fr' && keyFr) {
+                        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'BUTTON') {
+                            el.value = keyFr;
+                        } else {
+                            el.innerHTML = keyFr;
+                        }
+                    } else if (lang === 'it' && keyIt) {
+                        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'BUTTON') {
+                            el.value = keyIt;
+                        } else {
+                            el.innerHTML = keyIt;
+                        }
+                    } else if (lang === 'en' && keyEn) {
+                        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'BUTTON') {
+                            el.value = keyEn;
+                        } else {
+                            el.innerHTML = keyEn;
+                        }
+                    }
+                });
+            }
+
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    setLanguage(this.dataset.lang);
+                });
+            });
+
+            setLanguage('fr');
+        })();
+    </script>
+</body>
+</html>
